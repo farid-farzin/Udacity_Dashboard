@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trade Factory</title>
+    <link rel="icon" href="/static/logo_ETEX _4.png">
+    <!-- <meta http-equiv="refresh" content="5" /> -->
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+    <!-- <meta http-equiv="refresh" content="5" /> -->
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+        
+</head>
+
+<body class="body">
+    <div class="side-menu">
+        <a href="/">Home</a>
+        <a href="/momentum">Momentum</a>
+        <a href="/breakout">Breakout</a>
+        <a href="/smart_beta">Smart Beta</a>
+        <a href="/alpha_research">Alpha Research & Factor Modelling</a>
+        <a href="/nlp_on_financial_statments">NLP on Financial Statments</a>
+
+        <!-- <form action="" method="post">
+            <select name="ticker" class="select2" onchange="this.form.submit()">
+                {% for ticker in tickers %}
+                    <option value="{{ ticker }}">{{ ticker }}</option>
+                {% endfor %}
+            </select>          
+        </form>         -->
+        <!-- Add other links as necessary -->
+    </div>
+    <div class="content">
+        {% for row in rows %}
+        <div class="row">
+            {% if row.plot_div %}
+                {{ row.plot_div|safe }}
+            {% elif row.text_div %}
+                {{ row.text_div|safe }}
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</body>
+
+</html>
+
+<script>
+    $(document).ready(function() {
+        $('.select2').select2();
+    });
+</script>

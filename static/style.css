@@ -1,0 +1,140 @@
+
+.side-menu {
+    width: 250px;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #111;
+    padding-top: 20px;
+    overflow-y: auto; /* Adds scrolling if the content overflows */
+}
+
+.side-menu a {
+    display: block;
+    color: white;
+    text-align: left;
+    padding: 10px 20px;
+    text-decoration: none;
+}
+
+.side-menu a:hover {
+    background-color: #575757;
+}
+
+.content {
+    margin-left: 250px; /* Adjusts the content position */
+}
+
+
+.table {
+    margin: 20px;
+    border-collapse: collapse;
+    width: 95%;
+    font-family: Arial, sans-serif;
+    text-align: center;
+
+}
+
+.table table {
+    border: 2px solid #007bff;
+    box-shadow: 0 2px 6px rgba(0,123,255,.5);
+}
+
+.table th, .table td {
+    border: 1px solid #dee2e6;
+    padding: 8px 16px;
+    text-align: left;
+    color: #495057;
+}
+
+.table th {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+}
+
+.table tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.table tr:hover {
+    background-color: #ddd;
+}
+
+.table .ellipsis {
+    text-align: center;
+    font-style: italic;
+}
+
+
+.header {
+    background-color: #4CAF50; /* Green background */
+    color: white; /* White text color */
+    text-align: center; /* Center-align text */
+    padding: 6px 0; /* Padding above and below text */
+    margin-bottom: 15px; /* Margin below header */
+    font-family: 'Arial', sans-serif; /* Font family */
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2); /* Box shadow for depth */
+    font-size: 14px; /* Font size */
+}
+
+/* Responsive text size for smaller screens */
+@media screen and (max-width: 600px) {
+    .header {
+        font-size: 20px;
+    }
+}
+
+
+.plot-image-container {
+    width: 50%;
+    margin: 20px auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #f8f9fa;
+    text-align: center;
+}
+
+.plot-image-container img {
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.plot-image-title {
+    font-size: 20px;
+    color: #007bff;
+    text-align: center;
+    padding: 10px 0;
+    background-color: #e9ecef;
+    margin: 0;
+}
+
+
+.card {
+    /* Basic box-model properties */
+    margin: 20px;
+    padding: 20px;
+    border: 1px solid #ccc; /* Light grey border */
+    border-radius: 8px; /* Rounded corners */
+
+    /* Shadows for 3D effect */
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+
+    /* Text properties */
+    font-family: 'Arial', sans-serif;
+    color: #333; /* Dark grey text color */
+    font-size: 16px;
+
+    /* Optional: Animation for hover effect */
+    transition: 0.3s;
+}
+
+.card:hover {
+    /* Slightly change the card properties when hovered over */
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+    border-color: #007bff; /* Change border color on hover */
+}
+

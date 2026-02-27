@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+
+      <!-- Add inside the <head> tag of your HTML -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <title>Trdae Factory</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        .menu-item {
+            margin: 10px;
+            padding: 20px;
+            background-color: #007BFF;
+            color: #fff;
+            border-radius: 5px;
+            text-align: center;
+            flex-basis: calc(33.33% - 20px);
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .menu-item:hover {
+            transform: scale(1.1);
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-item a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="side-menu">
+        <a href="/">Home</a>
+        <a href="/momentum">Momentum</a>
+        <a href="/breakout">Breakout</a>
+        <a href="/smart_beta">Smart Beta</a>
+        <a href="/alpha_research">Alpha Research & Factor Modelling</a>
+        <a href="/nlp_on_financial_statments">NLP on Financial Statments</a>
+
+        <form action="" method="post">
+            <select name="ticker" class="select2" onchange="this.form.submit()">
+                {% for ticker in tickers %}
+                    <option value="{{ ticker }}">{{ ticker }}</option>
+                {% endfor %}
+            </select>          
+        </form>
+
+        <!-- Add other links as necessary -->
+    </div>
+    <div class="container">
+        <h2>Trade Factory</h2>
+        <div class="menu">       
+
+            <!-- Add a new link for momentum page -->
+            <div class="menu-item">
+                <a href="/momentum">Momentum</a>
+            </div>
+            <div class="menu-item">
+                <a href="/breakout">Breakout</a>
+            </div>
+            <div class="menu-item">
+                <a href="smart_beta">Smart Beta</a>
+            </div>
+            <div class="menu-item">
+                <a href="alpha_research">Alpha Research</a>
+            </div>
+            <div class="menu-item">
+                <a href="nlp_on_financial_statments">NLP on Financial Statments</a>
+            </div>  
+            <div class="menu-item">
+                <a href=""></a>
+            </div>  
+            <div class="menu-item">
+                <a href=""></a>
+            </div> 
+            <div class="menu-item">
+                <a href=""></a>
+            </div> 
+        </div>
+    </div>
+</body>
+
+</html>
+
+<script>
+    $(document).ready(function() {
+        $('.select2').select2();
+    });
+</script>
